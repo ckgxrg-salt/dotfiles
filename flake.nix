@@ -27,6 +27,13 @@
       system = "x86_64-linux";
       pkgs = import nixpkgs { inherit system; };
       ckgs = ckgpkgs.packages.${system};
+      deployScript = pkgs.writeShellScriptBin "deploy" ''
+        action="''${1:-switch}"
+        if [ "$#" -gt 0 ]; then
+          shift
+        fi
+        exec nh os "$action" . --ask "$@"
+      '';
     in
     {
       nixosConfigurations = {
@@ -86,7 +93,10 @@
       devShells.${system}.default = pkgs.mkShellNoCC {
         name = "dotfiles";
 
-        buildInputs = with pkgs; [ stylua ];
+        buildInputs = with pkgs; [
+          stylua
+          deployScript
+        ];
       };
     };
 }

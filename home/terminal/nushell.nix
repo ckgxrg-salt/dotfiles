@@ -20,7 +20,6 @@ in
 
     home.shell.enableNushellIntegration = true;
     home.shellAliases = {
-      deploy = "nh os switch . --ask";
       rm = "rm -i";
     };
 

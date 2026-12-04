@@ -10,7 +10,6 @@ in
   config = lib.mkIf cfg.enable {
     home.shell.enableBashIntegration = true;
     home.shellAliases = {
-      deploy = "nh os switch . --ask";
       rm = "rm -i";
     };
 
