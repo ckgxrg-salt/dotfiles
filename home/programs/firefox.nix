@@ -104,7 +104,7 @@ in
             absolute-enable-right-click
             auto-reject-cookies
             auto-tab-discard
-            bilisponsorblock
+            # bilisponsorblock
             flagfox
             pywalfox
             simple-tab-groups
