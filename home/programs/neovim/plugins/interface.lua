@@ -10,7 +10,7 @@ require("edgy").setup({
   },
   left = {
     { ft = "neo-tree", title = "File Browser" },
-    { ft = "undotree", title = "Undo tree" },
+    { ft = "nvim-undotree", title = "Undo tree" },
     { ft = "aerial", title = "Outline" },
     { ft = "neotest-summary", title = "Tests summary" },
   },
@@ -37,7 +37,7 @@ require("barbar").setup({
     preset = "powerline",
   },
   sidebar_filetypes = {
-    undotree = true,
+    ["nvim-undotree"] = true,
     ["neo-tree"] = true,
     aerial = true,
     ["neotest-summary"] = true,

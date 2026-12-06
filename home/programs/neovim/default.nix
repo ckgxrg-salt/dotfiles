@@ -58,7 +58,6 @@
         aerial-nvim
         actions-preview-nvim
         nvim-lightbulb
-        undotree
 
         # Decorations
         base16-nvim
