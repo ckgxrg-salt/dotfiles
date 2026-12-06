@@ -1,3 +1,5 @@
+vim.cmd.packadd("cfilter")
+
 local diagnostics_title = "Live Diagnostics"
 
 vim.api.nvim_create_autocmd("DiagnosticChanged", {
