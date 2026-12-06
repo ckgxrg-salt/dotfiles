@@ -10,6 +10,7 @@ vim.opt.relativenumber = true
 vim.opt.splitkeep = "screen"
 vim.opt.splitright = true
 vim.opt.termguicolors = true
+vim.opt.undofile = true
 vim.opt.winborder = "single"
 vim.opt.wrap = true
 

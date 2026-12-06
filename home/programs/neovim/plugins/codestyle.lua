@@ -49,9 +49,9 @@ vim.api.nvim_create_autocmd({ "BufWritePost" }, {
   end,
 })
 
+vim.opt.foldlevelstart = 99
 vim.opt.foldmethod = "expr"
 vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-vim.opt.foldlevelstart = 99
 vim.opt.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 vim.api.nvim_create_autocmd("FileType", {
   callback = function(args)

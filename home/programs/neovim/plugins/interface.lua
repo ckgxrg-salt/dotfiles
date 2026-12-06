@@ -7,7 +7,6 @@ require("edgy").setup({
   },
   bottom = {
     { ft = "dap-view", title = "Debug" },
-    { ft = "trouble", title = "Trouble" },
   },
   left = {
     { ft = "neo-tree", title = "File Browser" },

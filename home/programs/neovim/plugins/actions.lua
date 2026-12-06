@@ -1,10 +1,30 @@
-require("trouble").setup({
-  warn_no_results = true,
+local diagnostics_title = "Live Diagnostics"
+
+vim.api.nvim_create_autocmd("DiagnosticChanged", {
+  desc = "Update diagnostics quickfix list",
+  callback = function()
+    vim.diagnostic.setqflist({ title = diagnostics_title, open = false })
+  end,
 })
-vim.keymap.set("n", "<leader>cd", ":Trouble diagnostics toggle<CR>", { desc = "Diagnostics" })
-vim.keymap.set("n", "<leader>cf", ":Trouble lsp_definitions toggle<CR>", { desc = "Definitions" })
-vim.keymap.set("n", "<leader>ce", ":Trouble lsp_references toggle<CR>", { desc = "References" })
-vim.keymap.set("n", "<leader>ci", ":Trouble lsp_implementations toggle<CR>", { desc = "Implementations" })
+
+vim.keymap.set("n", "<leader>cd", function()
+  vim.diagnostic.setqflist({ title = diagnostics_title, open = true })
+end, { desc = "Diagnostics" })
+
+local function open_quickfix(list)
+  vim.fn.setqflist({}, " ", list)
+  vim.cmd.copen()
+end
+
+vim.keymap.set("n", "<leader>cf", function()
+  vim.lsp.buf.definition({ on_list = open_quickfix })
+end, { desc = "Definitions" })
+vim.keymap.set("n", "<leader>ce", function()
+  vim.lsp.buf.references(nil, { on_list = open_quickfix })
+end, { desc = "References" })
+vim.keymap.set("n", "<leader>ci", function()
+  vim.lsp.buf.implementation({ on_list = open_quickfix })
+end, { desc = "Implementations" })
 
 require("inc_rename").setup()
 vim.keymap.set("n", "<leader>cr", ":IncRename ", { desc = "Rename" })

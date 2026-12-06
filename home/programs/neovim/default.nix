@@ -54,7 +54,6 @@
 
         # Widgets
         hlchunk-nvim
-        trouble-nvim
         inc-rename-nvim
         aerial-nvim
         actions-preview-nvim
