@@ -43,18 +43,6 @@ in
           filesize: {
             unit: metric
           }
-
-          keybindings: [
-            {
-              name: reload_config
-              modifier: none
-              keycode: f5
-              mode: [ emacs vi_insert vi_normal ]
-              event: [
-                { send: executehostcommand cmd: $"source ${config.xdg.configHome}/nushell/config.nu; source ${config.xdg.configHome}/nushell/theme.nu" }
-              ]
-            }
-          ]
         }
       ''
       + "source theme.nu"
