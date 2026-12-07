@@ -1,8 +1,9 @@
 require("which-key").setup({
   preset = "modern",
   spec = {
-    { "<leader>b", group = "Buffers" },
-    { "<leader>c", group = "Code", icon = "󰲒 " },
+    { "<leader>b", group = "Buffers", icon = " " },
+    { "<leader>c", group = "Code", icon = " " },
+    { "<leader>l", group = "LSP", icon = " " },
     { "<leader>n", group = "Document", icon = "󰠮 " },
     { "<leader>t", group = "Search / Lists", icon = "󰭎 " },
     { "<leader>d", group = "Debug", icon = " ", mode = { "n", "v" } },
