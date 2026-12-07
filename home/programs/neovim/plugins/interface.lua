@@ -37,6 +37,7 @@ vim.keymap.set("n", "<A-Tab>", "<Cmd>Yazi<CR>", { desc = "Browse Files" })
 vim.g.barbar_auto_setup = false
 require("barbar").setup({
   animation = false,
+  exclude_ft = { "qf" },
   icons = {
     preset = "powerline",
   },
