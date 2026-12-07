@@ -35,7 +35,7 @@ require("aerial").setup({
   backends = { "lsp", "treesitter", "markdown" },
   highlight_on_hover = true,
 })
-vim.keymap.set("n", "<leader>co", ":AerialToggle<CR>", { desc = "Outline" })
+vim.keymap.set("n", "<leader>to", ":AerialToggle<CR>", { desc = "Outline" })
 
 require("actions-preview").setup({
   highlight_command = {

@@ -1,4 +1,4 @@
-vim.keymap.set("n", "<leader>ds", ":RustLsp debuggables<CR>", { desc = "Rust: Debug targets", buffer = true })
+vim.keymap.set("n", "<leader>dt", ":RustLsp debuggables<CR>", { desc = "Rust: Debug targets", buffer = true })
 vim.keymap.set("n", "<leader>rr", ":RustLsp runnables<CR>", { desc = "Rust: Run targets", buffer = true })
 vim.keymap.set("n", "<leader>re", ":RustLsp testables<CR>", { desc = "Rust: Test targets", buffer = true })
 vim.keymap.set("n", "<leader>cx", ":RustLsp expandMacro<CR>", { desc = "Rust: Expand macro", buffer = true })

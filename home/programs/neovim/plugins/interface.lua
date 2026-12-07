@@ -48,7 +48,11 @@ vim.keymap.set("n", "<C-H>", ":BufferPrevious<CR>", { desc = "Previous Tab" })
 vim.keymap.set("n", "<C-L>", ":BufferNext<CR>", { desc = "Next Tab" })
 vim.keymap.set("n", "<C-S-H>", ":BufferMovePrevious<CR>", { desc = "Move Buffer Left" })
 vim.keymap.set("n", "<C-S-L>", ":BufferMoveNext<CR>", { desc = "Move Buffer Right" })
-vim.keymap.set("n", "<leader>w", ":BufferClose<CR>", { desc = "Close Buffer" })
+vim.keymap.set("n", "<leader>bb", "<Cmd>Telescope buffers<CR>", { desc = "Find Open Buffer" })
+vim.keymap.set("n", "<leader>bd", "<Cmd>BufferClose<CR>", { desc = "Close Buffer" })
+vim.keymap.set("n", "<leader>bp", "<Cmd>BufferPin<CR>", { desc = "Toggle Buffer Pin" })
+vim.keymap.set("n", "<leader>bj", "<Cmd>BufferPick<CR>", { desc = "Pick Buffer by Label" })
+vim.keymap.set("n", "<leader>bo", "<Cmd>BufferCloseAllButCurrentOrPinned<CR>", { desc = "Close Other Unpinned Buffers" })
 
 require("fidget").setup({
   notification = {
