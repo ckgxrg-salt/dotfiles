@@ -9,7 +9,6 @@ require("edgy").setup({
     { ft = "dap-view", title = "Debug" },
   },
   left = {
-    { ft = "neo-tree", title = "File Browser" },
     { ft = "nvim-undotree", title = "Undo tree" },
     { ft = "aerial", title = "Outline" },
     { ft = "neotest-summary", title = "Tests summary" },
@@ -22,13 +21,18 @@ require("edgy").setup({
   },
 })
 
-require("neo-tree").setup({
-  popup_border_style = "",
-  clipboard = {
-    sync = "global",
-  },
+vim.g.loaded_netrwPlugin = 1
+vim.api.nvim_create_autocmd("UIEnter", {
+  once = true,
+  callback = function()
+    require("yazi").setup({
+      open_for_directories = true,
+      yazi_floating_window_border = "single",
+      yazi_floating_window_winblend = 25,
+    })
+  end,
 })
-vim.keymap.set("n", "<A-Tab>", "<Cmd>Neotree filesystem toggle<CR>", { desc = "Browse Files" })
+vim.keymap.set("n", "<A-Tab>", "<Cmd>Yazi<CR>", { desc = "Browse Files" })
 
 vim.g.barbar_auto_setup = false
 require("barbar").setup({
@@ -38,7 +42,6 @@ require("barbar").setup({
   },
   sidebar_filetypes = {
     ["nvim-undotree"] = true,
-    ["neo-tree"] = true,
     aerial = true,
     ["neotest-summary"] = true,
     help = true,

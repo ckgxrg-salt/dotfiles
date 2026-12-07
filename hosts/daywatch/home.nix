@@ -9,6 +9,7 @@
     fortune.enable = true;
     git.enable = true;
     neovim.enable = true;
+    yazi.enable = true;
     gpg.enable = true;
     keepassxc.enable = true;
     mpd.enable = true;

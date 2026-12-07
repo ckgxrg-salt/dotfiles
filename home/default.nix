@@ -16,6 +16,7 @@
     ./programs/neovim
     ./programs/packages.nix
     ./programs/pi-agent.nix
+    ./programs/yazi.nix
 
     ./daemons/daemons.nix
     ./daemons/dunst.nix

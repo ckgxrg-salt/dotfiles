@@ -43,7 +43,7 @@
         neotest
 
         # Interface
-        neo-tree-nvim
+        yazi-nvim
         fidget-nvim
         edgy-nvim
         alpha-nvim
