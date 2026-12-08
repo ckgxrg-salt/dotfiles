@@ -7,6 +7,7 @@
       efiInstallAsRemovable = true;
       biosSupport = false;
       style.wallpapers = lib.mkForce [ ];
+      maxGenerations = 4;
     };
   };
 }

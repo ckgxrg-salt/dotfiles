@@ -9,7 +9,7 @@ let
 in
 {
   options.program.gamemode = {
-    enable = lib.mkEnableOption "Enable Gamemode and Gamescope";
+    enable = lib.mkEnableOption "Enable Gamemode";
     overclock = lib.mkEnableOption "Let Gamemode apply radical GPU policies";
   };
 
@@ -31,11 +31,6 @@ in
 
     users.users."ckgxrg" = {
       extraGroups = [ "gamemode" ];
-    };
-
-    programs.gamescope = {
-      enable = true;
-      capSysNice = true;
     };
   };
 }
