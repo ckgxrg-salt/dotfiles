@@ -47,7 +47,7 @@
         fidget-nvim
         edgy-nvim
         alpha-nvim
-        barbar-nvim
+        bufferline-nvim
         lualine-nvim
         vim-illuminate
         tiny-inline-diagnostic-nvim
@@ -72,6 +72,7 @@
         im-select-nvim
         todo-comments-nvim
         lsp_signature-nvim
+        mini-bufremove
         mini-surround
         nvim-autopairs
         gitsigns-nvim

@@ -7,6 +7,14 @@ require("edgy").setup({
   },
   bottom = {
     { ft = "dap-view", title = "Debug" },
+    {
+      ft = "qf",
+      title = "Quickfix",
+      filter = function(_, win)
+        local info = vim.fn.getwininfo(win)[1]
+        return info ~= nil and info.loclist == 0
+      end,
+    },
   },
   left = {
     { ft = "nvim-undotree", title = "Undo tree" },
@@ -34,29 +42,62 @@ vim.api.nvim_create_autocmd("UIEnter", {
 })
 vim.keymap.set("n", "<A-Tab>", "<Cmd>Yazi<CR>", { desc = "Browse Files" })
 
-vim.g.barbar_auto_setup = false
-require("barbar").setup({
-  animation = false,
-  exclude_ft = { "qf" },
-  icons = {
-    preset = "powerline",
-  },
-  sidebar_filetypes = {
-    ["nvim-undotree"] = true,
-    aerial = true,
-    ["neotest-summary"] = true,
-    help = true,
+local bufremove = require("mini.bufremove")
+
+require("bufferline").setup({
+  options = {
+    close_command = bufremove.delete,
+    right_mouse_command = bufremove.delete,
+    diagnostics = "nvim_lsp",
+    diagnostics_indicator = function(_, _, counts)
+      local parts = {}
+      for _, severity in ipairs({ "error", "warning", "info", "hint" }) do
+        local count = counts[severity]
+        if count and count > 0 then
+          local icon = severity == "error" and "" or (severity == "warning" and "" or "")
+          parts[#parts + 1] = count .. icon
+        end
+      end
+      return #parts > 0 and (" " .. table.concat(parts, " ") .. " ") or ""
+    end,
+    numbers = "ordinal",
+    separator_style = "thin",
+    custom_filter = function(buf)
+      return vim.bo[buf].buftype ~= "quickfix"
+    end,
+    offsets = {
+      { filetype = "aerial", separator = true },
+      { filetype = "nvim-undotree", separator = true },
+      { filetype = "neotest-summary", separator = true },
+      { filetype = "help", separator = true },
+    },
   },
 })
-vim.keymap.set("n", "<C-H>", ":BufferPrevious<CR>", { desc = "Previous Tab" })
-vim.keymap.set("n", "<C-L>", ":BufferNext<CR>", { desc = "Next Tab" })
-vim.keymap.set("n", "<C-S-H>", ":BufferMovePrevious<CR>", { desc = "Move Buffer Left" })
-vim.keymap.set("n", "<C-S-L>", ":BufferMoveNext<CR>", { desc = "Move Buffer Right" })
+
+vim.keymap.set("n", "<C-H>", "<Cmd>BufferLineCyclePrev<CR>", { desc = "Previous Tab" })
+vim.keymap.set("n", "<C-L>", "<Cmd>BufferLineCycleNext<CR>", { desc = "Next Tab" })
+vim.keymap.set("n", "<C-S-H>", "<Cmd>BufferLineMovePrev<CR>", { desc = "Move Buffer Left" })
+vim.keymap.set("n", "<C-S-L>", "<Cmd>BufferLineMoveNext<CR>", { desc = "Move Buffer Right" })
 vim.keymap.set("n", "<leader>bb", "<Cmd>Telescope buffers<CR>", { desc = "Find Open Buffer" })
-vim.keymap.set("n", "<leader>bd", "<Cmd>BufferClose<CR>", { desc = "Close Buffer" })
-vim.keymap.set("n", "<leader>bp", "<Cmd>BufferPin<CR>", { desc = "Toggle Buffer Pin" })
-vim.keymap.set("n", "<leader>bj", "<Cmd>BufferPick<CR>", { desc = "Pick Buffer by Label" })
-vim.keymap.set("n", "<leader>bo", "<Cmd>BufferCloseAllButCurrentOrPinned<CR>", { desc = "Close Other Unpinned Buffers" })
+vim.keymap.set("n", "<leader>bd", bufremove.delete, { desc = "Close Buffer" })
+vim.keymap.set("n", "<leader>bp", "<Cmd>BufferLineTogglePin<CR>", { desc = "Toggle Buffer Pin" })
+vim.keymap.set("n", "<leader>bj", "<Cmd>BufferLinePick<CR>", { desc = "Pick Buffer by Label" })
+vim.keymap.set("n", "<leader>bo", function()
+  local current = vim.api.nvim_get_current_buf()
+  local is_pinned = require("bufferline.groups")._is_pinned
+  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+    local opts = vim.bo[buf]
+    if
+      buf ~= current
+      and opts.buflisted
+      and opts.buftype == ""
+      and not opts.modified
+      and not is_pinned({ id = buf })
+    then
+      bufremove.delete(buf)
+    end
+  end
+end, { desc = "Close Other Unpinned Buffers" })
 
 require("fidget").setup({
   notification = {
