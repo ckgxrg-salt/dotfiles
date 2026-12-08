@@ -83,7 +83,7 @@
         # Language-specific
         nvim-lspconfig
         nvim-jdtls
-        markview-nvim
+        render-markdown-nvim
         csvview-nvim
         rustaceanvim
         vimtex
@@ -93,8 +93,10 @@
         nvim-lint
         (nvim-treesitter.withPlugins (
           grammars: with grammars; [
-            latex
             markdown
+            markdown_inline
+            latex
+            html
             nix
             json
             toml

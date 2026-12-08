@@ -35,10 +35,9 @@ vim.lsp.config["jdtls"] = {
 vim.lsp.enable("jdtls")
 
 vim.lsp.enable("marksman")
-require("markview").setup({
-  preview = {
-    filetypes = { "markdown" },
-    ignore_buftypes = {},
+require("render-markdown").setup({
+  completions = {
+    blink = { enabled = true },
   },
 })
 
