@@ -44,10 +44,37 @@ vim.keymap.set("n", "<A-Tab>", "<Cmd>Yazi<CR>", { desc = "Browse Files" })
 
 local bufremove = require("mini.bufremove")
 
+local function close_buffer(buf)
+  if not bufremove.delete(buf) then
+    return
+  end
+
+  local empty = vim.api.nvim_get_current_buf()
+  if
+    vim.bo[empty].buftype ~= ""
+    or vim.bo[empty].modified
+    or vim.api.nvim_buf_get_name(empty) ~= ""
+    or vim.api.nvim_buf_line_count(empty) ~= 1
+    or vim.api.nvim_get_current_line() ~= ""
+  then
+    return
+  end
+  for _, other in ipairs(vim.api.nvim_list_bufs()) do
+    if other ~= empty and vim.bo[other].buflisted and vim.bo[other].buftype == "" then
+      return
+    end
+  end
+
+  vim.cmd.Alpha()
+  if vim.bo.filetype == "alpha" and #vim.fn.win_findbuf(empty) == 0 then
+    vim.api.nvim_buf_delete(empty, {})
+  end
+end
+
 require("bufferline").setup({
   options = {
-    close_command = bufremove.delete,
-    right_mouse_command = bufremove.delete,
+    close_command = close_buffer,
+    right_mouse_command = close_buffer,
     diagnostics = "nvim_lsp",
     diagnostics_indicator = function(_, _, counts)
       local parts = {}
@@ -79,7 +106,7 @@ vim.keymap.set("n", "<C-L>", "<Cmd>BufferLineCycleNext<CR>", { desc = "Next Tab"
 vim.keymap.set("n", "<C-S-H>", "<Cmd>BufferLineMovePrev<CR>", { desc = "Move Buffer Left" })
 vim.keymap.set("n", "<C-S-L>", "<Cmd>BufferLineMoveNext<CR>", { desc = "Move Buffer Right" })
 vim.keymap.set("n", "<leader>bb", "<Cmd>Telescope buffers<CR>", { desc = "Find Open Buffer" })
-vim.keymap.set("n", "<leader>bd", bufremove.delete, { desc = "Close Buffer" })
+vim.keymap.set("n", "<leader>bd", close_buffer, { desc = "Close Buffer" })
 vim.keymap.set("n", "<leader>bp", "<Cmd>BufferLineTogglePin<CR>", { desc = "Toggle Buffer Pin" })
 vim.keymap.set("n", "<leader>bj", "<Cmd>BufferLinePick<CR>", { desc = "Pick Buffer by Label" })
 vim.keymap.set("n", "<leader>bo", function()
