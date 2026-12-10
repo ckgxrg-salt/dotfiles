@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ckgs, pkgs, ... }:
 {
   device = {
     hostname = "Rhyslow";
@@ -59,9 +59,9 @@
   };
   fonts = {
     packages = with pkgs; [
-      fira-code
-      quicksand
+      ckgs.metropolitan-line
       lxgw-wenkai
+      googlesans-code
 
       # Symbols
       twitter-color-emoji
@@ -74,15 +74,15 @@
     ];
     fontconfig.defaultFonts = {
       sansSerif = [
-        "Quicksand"
+        "MetropolitanLine"
         "LXGW WenKai"
       ];
       serif = [
-        "Quicksand"
+        "MetropolitanLine"
         "LXGW WenKai"
       ];
       monospace = [
-        "Fira Code"
+        "GoogleSansCode"
         "LXGW WenKai Mono"
       ];
       emoji = [ "Twitter Color Emoji" ];
