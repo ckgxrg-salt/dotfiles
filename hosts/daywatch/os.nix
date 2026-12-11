@@ -18,8 +18,9 @@
   };
   virtualisation.waydroid.enable = true;
   program = {
-    mihomo.enable = true;
+    fwupd.enable = true;
     gamemode.enable = true;
+    mihomo.enable = true;
     nix.enable = true;
     steam.enable = true;
     netbird.enable = true;

@@ -18,6 +18,7 @@
 
     ./development/podman.nix
 
+    ./programs/fwupd.nix
     ./programs/gamemode.nix
     ./programs/mihomo.nix
     ./programs/netbird.nix

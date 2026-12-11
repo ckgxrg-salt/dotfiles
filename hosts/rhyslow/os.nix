@@ -32,6 +32,7 @@
     u2f.enable = true;
   };
   program = {
+    fwupd.enable = true;
     gamemode.enable = true;
     mihomo.enable = true;
     nix.enable = true;
