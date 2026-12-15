@@ -1,8 +1,6 @@
 { pkgs, ... }:
 {
   config = {
-    services.displayManager.sessionPackages = [ pkgs.niri ];
-
     # greetd Session Manager
     services.greetd = {
       enable = true;

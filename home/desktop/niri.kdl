@@ -76,6 +76,25 @@ blur {
 }
 
 animations {
+    workspace-switch {
+        duration-ms 300
+        curve "cubic-bezier" 0.46 1.0 0.29 0.99
+    }
+
+    window-open {
+        duration-ms 400
+        curve "cubic-bezier" 0.46 1.0 0.29 0.99
+    }
+
+    window-close {
+        duration-ms 300
+        curve "cubic-bezier" 0.46 1.0 0.29 0.99
+    }
+
+    window-movement {
+        duration-ms 500
+        curve "cubic-bezier" 0.46 1.0 0.29 0.99
+    }
 }
 
 recent-windows {
@@ -172,7 +191,7 @@ binds {
     Mod+Shift+Minus { set-window-height "-10%"; }
     Mod+Shift+Equal { set-window-height "+10%"; }
     Mod+W { toggle-column-tabbed-display; }
-    Mod+S { spawn "niri-scratchpad" "target" "--spawn" "firefox" "--as-float" "appid" "firefox"; }
+    Mod+S { spawn "niri-scratchpad" "target" "--spawn" "firefox" "appid" "firefox"; }
 
     // Media & Brightness Control
     XF86AudioMute allow-when-locked=true { spawn "volume-script" "--toggle"; }
@@ -217,24 +236,6 @@ binds {
     Mod+Shift+I { move-column-to-workspace-up; }
     Mod+Ctrl+U { move-workspace-down; }
     Mod+Ctrl+I { move-workspace-up; }
-
-    // Offset because niri counts stash as workspace 1
-    Mod+1 { focus-workspace 2; }
-    Mod+2 { focus-workspace 3; }
-    Mod+3 { focus-workspace 4; }
-    Mod+4 { focus-workspace 5; }
-    Mod+5 { focus-workspace 6; }
-    Mod+6 { focus-workspace 7; }
-    Mod+7 { focus-workspace 8; }
-    Mod+8 { focus-workspace 9; }
-    Mod+Shift+1 { move-column-to-workspace 2; }
-    Mod+Shift+2 { move-column-to-workspace 3; }
-    Mod+Shift+3 { move-column-to-workspace 4; }
-    Mod+Shift+4 { move-column-to-workspace 5; }
-    Mod+Shift+5 { move-column-to-workspace 6; }
-    Mod+Shift+6 { move-column-to-workspace 7; }
-    Mod+Shift+7 { move-column-to-workspace 8; }
-    Mod+Shift+8 { move-column-to-workspace 9; }
 
     Mod+BracketLeft  { consume-or-expel-window-left; }
     Mod+BracketRight { consume-or-expel-window-right; }
