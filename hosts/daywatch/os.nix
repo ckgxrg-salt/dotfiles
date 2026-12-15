@@ -40,7 +40,7 @@
     };
     icons = {
       package = pkgs.vimix-icon-theme;
-      name = "Vimix-black-dark";
+      name = "Vimix-dark";
     };
   };
   fonts = {

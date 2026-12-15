@@ -54,8 +54,8 @@
       terminal = 14;
     };
     icons = {
-      package = pkgs.dracula-icon-theme;
-      name = "Dracula";
+      package = pkgs.vimix-icon-theme;
+      name = "Vimix-amethyst-dark";
     };
   };
   fonts = {
