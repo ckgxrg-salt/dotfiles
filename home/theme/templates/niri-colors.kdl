@@ -2,14 +2,8 @@ layout {
     background-color "{{colors.background.default.hex}}"
 
     focus-ring {
-        active-color "{{colors.primary.default.hex}}"
+        active-gradient from="{{colors.primary.default.hex}}" to="{{colors.primary_container.default.hex}}" angle=45 in="oklch shorter hue"
         inactive-color "{{colors.outline.default.hex}}"
-        urgent-color   "{{colors.error.default.hex}}"
-    }
-
-    border {
-        active-color   "{{colors.secondary.default.hex}}"
-        inactive-color "{{colors.secondary_container.default.hex}}"
         urgent-color   "{{colors.error.default.hex}}"
     }
 
