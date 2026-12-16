@@ -113,8 +113,9 @@ recent-windows {
 // Maximize first window
 spawn-at-startup "oniri" "--first-only"
 
-// Define stash workspace
+// Define stash workspace, switch to next workspace upon startup
 workspace "stash" { }
+spawn-at-startup "niri" "msg" "action" "focus-workspace" "2"
 
 window-rule {
     opacity 0.9
