@@ -1,4 +1,5 @@
 {
+  osConfig,
   config,
   lib,
   pkgs,
@@ -116,7 +117,7 @@
       # LSP servers, formatters and linters that are not specific to projects
       extraPackages = with pkgs; [
         marksman
-        nil
+        nixd
         nixfmt
         deadnix
 
@@ -126,7 +127,10 @@
         delta
       ];
 
-      initLua = lib.fileContents ./init.lua;
+      initLua = ''
+        vim.g.hostname = "${osConfig.networking.hostName}"
+      ''
+      + lib.fileContents ./init.lua;
     };
 
     xdg.configFile = {

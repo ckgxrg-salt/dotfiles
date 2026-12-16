@@ -1,10 +1,27 @@
 vim.lsp.inlay_hint.enable(true)
 
 vim.lsp.enable("clangd")
-vim.lsp.enable("nil_ls")
 vim.lsp.enable("ts_ls")
 vim.lsp.enable("sqruff")
 vim.lsp.enable("qmlls")
+
+vim.lsp.config("nixd", {
+  settings = {
+    nixd = {
+      options = {
+        nixos = {
+          expr = "(builtins.getFlake (toString ./.)).nixosConfigurations." .. vim.g.hostname .. ".options",
+        },
+        home_manager = {
+          expr = "(builtins.getFlake (toString ./.)).nixosConfigurations."
+            .. vim.g.hostname
+            .. ".options.home-manager.users.type.getSubOptions []",
+        },
+      },
+    },
+  },
+})
+vim.lsp.enable("nixd")
 
 vim.g.rustaceanvim = {
   server = {

@@ -10,7 +10,6 @@ in
   config = lib.mkIf cfg.enable {
     programs.git = {
       enable = true;
-      lfs.enable = true;
       signing = {
         signByDefault = true;
         key = "AC41 E882 B518 0369 8DCC 67F6 7050 0A63 15A4 4858";

@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 let
@@ -17,7 +16,6 @@ in
       enable = true;
       nix-direnv = {
         enable = true;
-        package = pkgs.lixPackageSets.stable.nix-direnv;
       };
       silent = true;
     };

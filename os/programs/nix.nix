@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 let
@@ -15,7 +14,6 @@ in
 
   config = lib.mkIf cfg.enable {
     nix = {
-      package = pkgs.lixPackageSets.stable.lix;
       channel.enable = false;
       gc = {
         automatic = true;
