@@ -23,7 +23,7 @@ in
         };
       };
       dhcpcd = {
-        enable = false;
+        enable = true;
       };
 
       firewall = {
