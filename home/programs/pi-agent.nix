@@ -28,7 +28,6 @@ in
         followUpMode = "all";
         terminal.showTerminalProgress = true;
         packages = [
-          "npm:pi-verdict"
           "npm:pi-web-access"
           "npm:pi-markdown-preview"
           "npm:pi-docparser"
