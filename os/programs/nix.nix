@@ -5,7 +5,6 @@
 }:
 let
   cfg = config.program.nix;
-  cudaSupport = config.device.hostGPU == "nvidia";
 in
 {
   options.program.nix = {
@@ -28,13 +27,6 @@ in
           "nix-command"
           "flakes"
         ];
-
-        substituters = lib.mkIf cudaSupport [
-          "https://cache.nixos-cuda.org"
-        ];
-        trusted-public-keys = lib.mkIf cudaSupport [
-          "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
-        ];
       };
     };
 
@@ -46,7 +38,6 @@ in
       hostPlatform = "x86_64-linux";
       config = {
         allowUnfree = true;
-        inherit cudaSupport;
       };
     };
   };
