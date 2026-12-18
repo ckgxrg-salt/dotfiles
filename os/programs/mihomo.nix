@@ -28,6 +28,8 @@ in
       groups."mihomo" = { };
     };
 
+    networking.dhcpcd.denyInterfaces = [ "meta" ];
+
     systemd.services."mihomo" = {
       description = "Mihomo daemon, A rule-based proxy in Go.";
       documentation = [ "https://wiki.metacubex.one/" ];

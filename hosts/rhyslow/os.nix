@@ -10,7 +10,7 @@
   };
   boot = {
     kernelPackages = pkgs.linuxPackages_xanmod_latest;
-    splash = "spin";
+    splash = "tech_a";
   };
   login = {
     u2f.enable = true;
