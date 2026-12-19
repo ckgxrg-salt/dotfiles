@@ -64,6 +64,7 @@
         base16-nvim
         tiny-glimmer-nvim
         neoscroll-nvim
+        smear-cursor-nvim
 
         # Session
         auto-session
