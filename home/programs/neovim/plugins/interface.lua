@@ -17,9 +17,9 @@ require("edgy").setup({
     },
   },
   left = {
-    { ft = "nvim-undotree", title = "Undo tree" },
+    { ft = "nvim-undotree", title = "Undo Tree" },
     { ft = "aerial", title = "Outline" },
-    { ft = "neotest-summary", title = "Tests summary" },
+    { ft = "neotest-summary", title = "Tests Summary" },
   },
   right = {
     { ft = "help", title = "Help" },

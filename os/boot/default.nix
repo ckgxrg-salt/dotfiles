@@ -1,6 +1,5 @@
 {
   config,
-  pkgs,
   lib,
   ...
 }:
@@ -39,7 +38,7 @@
       kernel.sysctl = {
         "net.ipv4.tcp_congestion_control" = "bbr";
         "net.ipv4.default_qdisc" = "cake";
-        "kernel.core_pattern" = "|${pkgs.coreutils}/bin/false";
+        "kernel.core_pattern" = "|/run/current-system/sw/bin/false";
       }
       // lib.optionalAttrs config.device.laptop {
         "vm.laptop_mode" = 5;
