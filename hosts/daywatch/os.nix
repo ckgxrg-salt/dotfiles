@@ -11,7 +11,7 @@
   };
   boot = {
     kernelPackages = pkgs.linuxPackages_zen;
-    splash = "loader_2";
+    splash = "liquid";
   };
   login = {
     u2f.enable = true;

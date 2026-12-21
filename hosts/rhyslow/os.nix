@@ -77,6 +77,5 @@
   imports = [
     ./overrides/boot.nix
     ./overrides/fstab.nix
-    ./overrides/mark-gpu.nix
   ];
 }

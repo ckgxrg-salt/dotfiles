@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, ckgs, ... }:
 {
   program = {
     btop.enable = true;
@@ -48,6 +48,13 @@
     };
   };
   desktop = {
+    dwsh = {
+      enable = true;
+      package = ckgs.dwsh.override {
+        scaleFactor = 0.75;
+        battery = false;
+      };
+    };
     fuzzel.enable = true;
     niri.enable = true;
   };
@@ -62,8 +69,6 @@
 
   imports = [
     ./overrides/niri.nix
-    ./overrides/waybar.nix
-    ./overrides/wlogout.nix
     ./overrides/fcitx.nix
     ./overrides/scripts.nix
   ];

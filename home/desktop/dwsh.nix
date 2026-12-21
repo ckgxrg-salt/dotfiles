@@ -10,10 +10,11 @@ in
 {
   options.desktop.dwsh = {
     enable = lib.mkEnableOption "Enable dwsh";
+    package = lib.mkPackageOption ckgs "dwsh" { };
   };
 
   config = lib.mkIf cfg.enable {
-    home.packages = [ ckgs.dwsh ];
+    home.packages = [ cfg.package ];
 
     systemd.user = {
       services = {
@@ -24,7 +25,7 @@ in
           };
           Service = {
             Type = "exec";
-            ExecStart = "${ckgs.dwsh}/bin/dwsh";
+            ExecStart = "${cfg.package}/bin/dwsh";
             Restart = "on-failure";
             Environment = "FORTUNE_DIR=${config.home.homeDirectory}/.local/share/fortune";
           };

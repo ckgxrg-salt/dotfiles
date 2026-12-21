@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  ckgs,
+  ...
+}:
 {
   program = {
     btop.enable = true;
