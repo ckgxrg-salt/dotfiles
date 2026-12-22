@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797819475,
-        "narHash": "sha256-V7+6CTOvoIloWr960grKXxf749ikEvxr/m4rgd6rQx0=",
+        "lastModified": 1797823125,
+        "narHash": "sha256-QS2fQ69/6HmzTVeLINP0NNhS9esv1PgL44TZ/dejl7k=",
         "ref": "refs/heads/main",
-        "rev": "b7495c161f18d4d486736d5705b8e70b1c399c57",
-        "revCount": 114,
+        "rev": "c76beabe54553eb011277992882d9ba633b93d6d",
+        "revCount": 115,
         "type": "git",
         "url": "https://codeberg.org/ckgxrg/ckgpkgs"
       },

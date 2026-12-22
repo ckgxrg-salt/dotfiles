@@ -51,3 +51,9 @@ require("nvim-lightbulb").setup({
     text = "",
   },
 })
+
+vim.cmd.packadd("nvim.undotree")
+vim.keymap.set("n", "<leader>tu", "<Cmd>Undotree<CR>", { desc = "Undo Tree" })
+
+vim.keymap.set("n", "gd", "<C-]>", { desc = "Go to Definition" })
+vim.keymap.set("n", "<C-LeftMouse>", "<LeftMouse><C-]>", { desc = "Go to Definition" })
