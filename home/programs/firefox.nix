@@ -104,10 +104,9 @@ in
             absolute-enable-right-click
             auto-reject-cookies
             auto-tab-discard
-            # bilisponsorblock
+            biliflashdrop
             flagfox
             pywalfox
-            simple-tab-groups
             keepassxc-browser
             tridactyl
             ublock-origin
