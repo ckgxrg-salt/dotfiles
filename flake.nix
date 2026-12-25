@@ -43,7 +43,9 @@
           };
           modules = [
             {
-              nixpkgs.overlays = ckgpkgs.overlays.${system}.all;
+              nixpkgs.overlays = ckgpkgs.overlays.${system}.all ++ [
+                (import ./overlays/patches.nix)
+              ];
             }
             ./hosts/rhyslow/os.nix
             ./os
@@ -69,7 +71,9 @@
           };
           modules = [
             {
-              nixpkgs.overlays = ckgpkgs.overlays.${system}.all;
+              nixpkgs.overlays = ckgpkgs.overlays.${system}.all ++ [
+                (import ./overlays/patches.nix)
+              ];
             }
             ./hosts/daywatch/os.nix
             ./os

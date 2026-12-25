@@ -17,9 +17,6 @@ in
             EnableNetworkConfiguration = false;
             AddressRandomization = "network";
           };
-          Network = {
-            NameResolvingService = "resolvconf";
-          };
         };
       };
       dhcpcd = {

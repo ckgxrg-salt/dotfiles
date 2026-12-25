@@ -19,8 +19,10 @@ input {
         scroll-method "no-scroll"
     }
 
+    // Allow focus-follows-mouse only when it will not scroll the view.
+    focus-follows-mouse max-scroll-amount="25%"
+
     disable-power-key-handling
-    focus-follows-mouse
 }
 
 layout {
