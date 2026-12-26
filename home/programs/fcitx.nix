@@ -7,6 +7,15 @@
 }:
 let
   cfg = config.program.fcitx5;
+
+  rime = pkgs.fcitx5-rime.override {
+    rimeDataPkgs = with pkgs; [
+      rime-ice
+      rime-data
+      rime-zhwiki
+      rime-moegirl
+    ];
+  };
 in
 {
   options.program.fcitx5 = {
@@ -19,16 +28,9 @@ in
       type = "fcitx5";
       fcitx5 = {
         waylandFrontend = true;
-        addons = with pkgs; [
-          (fcitx5-rime.override {
-            rimeDataPkgs = [
-              rime-ice
-              rime-data
-              rime-zhwiki
-              rime-moegirl
-            ];
-          })
-          fcitx5-mozc-ut
+        addons = [
+          rime
+          pkgs.fcitx5-mozc-ut
         ];
         settings = {
           inputMethod = {
@@ -69,6 +71,24 @@ in
     xdg.dataFile."fcitx5/rime" = {
       source = ./rime;
       recursive = true;
+    };
+
+    # Marker file for refreshing build cache
+    # This is required since nix builds the files on unix timestamp 1,
+    # which is deemed "unchanged" in librime, thus not refreshing the configuration automatically.
+    xdg.dataFile."fcitx5/rime/.nix-hash" = {
+      text = ''
+        ${./rime}
+        ${rime.rimeDataDrv}
+      '';
+      onChange = ''
+        (
+          build=${lib.escapeShellArg "${config.xdg.dataHome}/fcitx5/rime/build"}
+          if [[ -d "$build" && ! -L "$build" ]]; then
+            rm -f -- "$build"/*.yaml
+          fi
+        )
+      '';
     };
   };
 }
