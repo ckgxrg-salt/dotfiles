@@ -19,13 +19,14 @@ in
 
   gtk = {
     enable = true;
-    theme = {
+
+    gtk3.theme = {
       package = pkgs.adw-gtk3;
       name = "adw-gtk3";
     };
-    gtk4.theme = config.gtk.theme;
     gtk3.extraCss = ''@import url("file://${config.xdg.configHome}/gtk-4.0/matugen.css");'';
     gtk4.extraCss = ''@import url("file://${config.xdg.configHome}/gtk-4.0/matugen.css");'';
+
     iconTheme.name = osConfig.theme.icons.name;
     font = {
       inherit (osConfig.theme.fonts) name;
