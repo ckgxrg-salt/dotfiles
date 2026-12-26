@@ -1,0 +1,12 @@
+patch:
+  # Use rime-ice for reverse lookup
+  "schema/dependencies": [rime_ice]
+  "reverse_lookup/dictionary": rime_ice
+  "reverse_lookup/prism": rime_ice
+  "reverse_lookup/packs": [zhwiki, moegirl]
+
+  "translator/enable_sentence": true
+  "translator/enable_user_dict": true
+  "translator/enable_encoder": true
+  "translator/encode_commit_history": true
+  "translator/max_phrase_length": 5

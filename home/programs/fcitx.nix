@@ -20,8 +20,15 @@ in
       fcitx5 = {
         waylandFrontend = true;
         addons = with pkgs; [
-          fcitx5-rime
-          fcitx5-mozc
+          (fcitx5-rime.override {
+            rimeDataPkgs = [
+              rime-ice
+              rime-data
+              rime-zhwiki
+              rime-moegirl
+            ];
+          })
+          fcitx5-mozc-ut
         ];
         settings = {
           inputMethod = {
@@ -56,6 +63,12 @@ in
           };
         };
       };
+    };
+
+    # Rime configurations
+    xdg.dataFile."fcitx5/rime" = {
+      source = ./rime;
+      recursive = true;
     };
   };
 }
