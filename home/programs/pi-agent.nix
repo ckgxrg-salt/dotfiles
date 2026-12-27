@@ -17,6 +17,14 @@ in
       enable = true;
       configDir = "${config.xdg.configHome}/pi";
       mutableSettings = true;
+      appendSystem = ''
+        Use Pi's native `read` tool to view standalone images and screenshots.
+        Reserve `document_screenshot` for rendering document pages.
+
+        The user's interactive shell is Nushell.
+        Use Nushell syntax for commands intended for the user to run,
+        and Bash syntax for Pi's `bash` tool.
+      '';
       extraPackages = with pkgs; [
         nodejs
         pandoc
@@ -36,5 +44,9 @@ in
         ];
       };
     };
+
+    # Example extension shipped with pi, but not used by default
+    xdg.configFile."pi/extensions/handoff.ts".source =
+      "${pkgs.pi-coding-agent}/lib/node_modules/pi-monorepo/examples/extensions/handoff.ts";
   };
 }
