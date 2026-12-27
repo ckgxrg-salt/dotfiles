@@ -46,7 +46,6 @@ in
     };
 
     # Example extension shipped with pi, but not used by default
-    xdg.configFile."pi/extensions/handoff.ts".source =
-      "${pkgs.pi-coding-agent}/lib/node_modules/pi-monorepo/examples/extensions/handoff.ts";
+    xdg.configFile."pi/extensions/handoff.ts".source = ./handoff.ts;
   };
 }

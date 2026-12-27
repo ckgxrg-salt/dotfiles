@@ -15,7 +15,7 @@
     ./programs/mpd.nix
     ./programs/neovim
     ./programs/packages.nix
-    ./programs/pi-agent.nix
+    ./programs/pi-agent
     ./programs/yazi.nix
 
     ./daemons/daemons.nix
