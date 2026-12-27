@@ -103,7 +103,6 @@ in
           packages = with pkgs.nur.repos.rycee.firefox-addons; [
             absolute-enable-right-click
             auto-reject-cookies
-            auto-tab-discard
             biliflashdrop
             flagfox
             pywalfox
