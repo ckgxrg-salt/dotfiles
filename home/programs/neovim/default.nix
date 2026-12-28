@@ -44,7 +44,8 @@
         neotest
 
         # Interface
-        yazi-nvim
+        oil-nvim
+        oil-git-nvim
         fidget-nvim
         edgy-nvim
         alpha-nvim

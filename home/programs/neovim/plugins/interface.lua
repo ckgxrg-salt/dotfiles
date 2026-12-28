@@ -29,18 +29,27 @@ require("edgy").setup({
   },
 })
 
-vim.g.loaded_netrwPlugin = 1
-vim.api.nvim_create_autocmd("UIEnter", {
-  once = true,
-  callback = function()
-    require("yazi").setup({
-      open_for_directories = true,
-      yazi_floating_window_border = "single",
-      yazi_floating_window_winblend = 25,
-    })
-  end,
+-- Declare a global function to retrieve the current directory
+local detail = false
+require("oil").setup({
+  default_file_explorer = true,
+  watch_for_changes = true,
+  columns = {
+    "mtime",
+    "icon",
+  },
+  use_default_keymaps = false,
+  keymaps = {
+    ["<CR>"] = "actions.select",
+    ["<C-CR>"] = "actions.open_external",
+    ["<C-p>"] = "actions.preview",
+    ["<C-l>"] = "actions.refresh",
+    ["-"] = { "actions.parent", mode = "n" },
+    ["_"] = { "actions.open_cwd", mode = "n" },
+    ["q"] = { "actions.close", mode = "n" },
+  },
 })
-vim.keymap.set("n", "<A-Tab>", "<Cmd>Yazi<CR>", { desc = "Browse Files" })
+vim.keymap.set("n", "-", "<Cmd>Oil --float<CR>", { desc = "Browse Files" })
 
 local bufremove = require("mini.bufremove")
 
