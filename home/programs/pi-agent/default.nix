@@ -46,6 +46,12 @@ in
     };
 
     # Example extension shipped with pi, but not used by default
-    xdg.configFile."pi/extensions/handoff.ts".source = ./handoff.ts;
+    xdg.configFile = {
+      "pi/extensions/handoff.ts".source = ./handoff.ts;
+
+      "pi/web-search.json".text = builtins.toJSON {
+        ssrf.allowRanges = [ "198.18.0.0/15" ];
+      };
+    };
   };
 }
