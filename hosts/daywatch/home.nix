@@ -12,9 +12,10 @@
     foliate.enable = true;
     fortune.enable = true;
     git.enable = true;
+    gpg.enable = true;
+    lazygit.enable = true;
     neovim.enable = true;
     yazi.enable = true;
-    gpg.enable = true;
     keepassxc.enable = true;
     mpd.enable = true;
     pi-agent.enable = true;

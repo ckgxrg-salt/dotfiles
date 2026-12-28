@@ -11,6 +11,7 @@
     ./programs/git.nix
     ./programs/gpg.nix
     ./programs/keepassxc.nix
+    ./programs/lazygit.nix
     ./programs/mangohud.nix
     ./programs/mpd.nix
     ./programs/neovim

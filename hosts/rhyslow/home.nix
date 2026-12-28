@@ -10,6 +10,7 @@
     fortune.enable = true;
     git.enable = true;
     gpg.enable = true;
+    lazygit.enable = true;
     keepassxc.enable = true;
     mangohud.enable = true;
     mpd.enable = true;
