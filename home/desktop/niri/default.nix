@@ -14,12 +14,12 @@
 
   config = lib.mkIf config.desktop.niri.enable {
     theme.matugen.templates.niri = {
-      input_path = ../theme/templates/niri-colors.kdl;
+      input_path = ../../theme/templates/niri-colors.kdl;
       output_path = "${config.xdg.configHome}/niri/colors.kdl";
     };
 
     xdg.configFile = {
-      "niri/config.kdl".source = ./niri.kdl;
+      "niri/config.kdl".source = ./config.kdl;
       "niri/theme.kdl".text = ''
         cursor {
             xcursor-theme "${osConfig.theme.cursor.name}"

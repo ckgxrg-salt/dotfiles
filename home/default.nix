@@ -27,7 +27,7 @@
     ./desktop/dwsh.nix
     ./desktop/env.nix
     ./desktop/gtk.nix
-    ./desktop/niri.nix
+    ./desktop/niri
     ./desktop/qt.nix
     ./desktop/rofi
     ./desktop/scripts.nix
