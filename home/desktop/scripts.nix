@@ -50,7 +50,8 @@ let
   '';
 
   clipboard = pkgs.writeShellScriptBin "clipboard-history" ''
-    cliphist list | fuzzel -d | cliphist decode | wl-copy
+    selection=$(cliphist list | rofi -dmenu -no-custom -p Clipboard) || exit 0
+    cliphist decode <<< "$selection" | wl-copy
     wl-paste
   '';
 in

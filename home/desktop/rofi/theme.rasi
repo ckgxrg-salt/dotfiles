@@ -1,0 +1,71 @@
+?import "colors.rasi"
+
+* {
+    background-color: transparent;
+    text-color: @foreground;
+    spacing: 0;
+}
+
+window {
+    width: 34em;
+    padding: 1.1em;
+    border: 1px;
+    border-color: @outline;
+    background-color: @surface;
+}
+
+mainbox {
+    children: [ inputbar, message, listview ];
+    spacing: 0.55em;
+}
+
+inputbar {
+    children: [ prompt, entry ];
+    padding: 0.55em;
+    spacing: 0.55em;
+    background-color: @container;
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    placeholder: "Search";
+    placeholder-color: @muted;
+}
+
+textbox {
+    text-color: @muted;
+}
+
+listview {
+    lines: 7;
+    fixed-height: false;
+    scrollbar: false;
+}
+
+element {
+    padding: 0.5em 0.6em;
+    spacing: 0.6em;
+    cursor: pointer;
+}
+
+element selected {
+    background-color: @container;
+}
+
+element-icon {
+    size: 2em;
+    vertical-align: 0.5;
+}
+
+element-text {
+    vertical-align: 0.5;
+}
+
+@media (enabled: DMENU) {
+    element {
+        children: [ element-text ];
+    }
+}

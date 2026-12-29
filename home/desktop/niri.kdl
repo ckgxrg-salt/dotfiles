@@ -174,7 +174,7 @@ layer-rule {
 }
 
 layer-rule {
-    match namespace="launcher"
+    match namespace="^rofi$"
 
     baba-is-float true
 }
@@ -188,8 +188,14 @@ layer-rule {
 binds {
     // Components
     Mod+Q { spawn "kitty"; }
-    Mod+Shift+Q repeat=false { spawn "project"; }
-    Mod+R { spawn "fuzzel"; }
+    Mod+Shift+Q repeat=false {
+        // Rofi appends the selected path to cmd, env -C only accepts directories.
+        spawn-sh r#"exec rofi -modes filebrowser -display-filebrowser "Open Project" \
+            -filebrowser-directory "$HOME/Projects" \
+            -filebrowser-command 'env -C' \
+            -run-command '{cmd} kitty --detach --session project.conf' -show"#
+    }
+    Mod+R { spawn "rofi" "-show" "drun"; }
     Ctrl+Alt+C { spawn "clipboard-history"; }
     Mod+O { toggle-overview; }
     Print { screenshot; }

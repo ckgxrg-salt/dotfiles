@@ -26,10 +26,10 @@
 
     ./desktop/dwsh.nix
     ./desktop/env.nix
-    ./desktop/fuzzel.nix
     ./desktop/gtk.nix
     ./desktop/niri.nix
     ./desktop/qt.nix
+    ./desktop/rofi
     ./desktop/scripts.nix
     ./desktop/xdg.nix
 

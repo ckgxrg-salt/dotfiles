@@ -56,8 +56,8 @@
         battery = false;
       };
     };
-    fuzzel.enable = true;
     niri.enable = true;
+    rofi.enable = true;
   };
   terminal = {
     accessories.enable = true;
