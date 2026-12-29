@@ -42,7 +42,7 @@ in
             fill = "Fill";
             sort = "name";
             subfolders = true;
-            post_command = "matugen image $wallpaper --source-color-index 1";
+            post_command = "matugen image $wallpaper";
           }
           // cfg.waypaper.settings;
         }

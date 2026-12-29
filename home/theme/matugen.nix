@@ -25,14 +25,16 @@ in
       config = {
         # base0a from tokyo night storm
         fallback_color = "#0db9d7";
-        prefer = "lightness";
-        contrast = -1;
+        prefer = "darkness";
+        contrast = -0.5;
         wallpaper = {
           set = true;
           command = "notify-send 'matugen' 'Generated new colourscheme from {{image}}' --icon color-select-symbolic";
         };
       };
-      templates = cfg.templates // osConfig.theme.matugen.templates;
+      templates = lib.mapAttrs (_: template: { type = "SchemeExpressive"; } // template) (
+        cfg.templates // osConfig.theme.matugen.templates
+      );
     };
   };
 }

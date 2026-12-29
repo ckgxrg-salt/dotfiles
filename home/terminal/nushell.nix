@@ -13,11 +13,6 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    theme.matugen.templates.nushell = {
-      input_path = ../theme/templates/nushell-theme.nu;
-      output_path = "${config.xdg.configHome}/nushell/theme.nu";
-    };
-
     home.shell.enableNushellIntegration = true;
     home.shellAliases = {
       rm = "rm -i";
@@ -45,7 +40,6 @@ in
           }
         }
       ''
-      + "source theme.nu"
       + cfg.settings;
     };
   };

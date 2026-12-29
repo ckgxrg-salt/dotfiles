@@ -56,7 +56,7 @@ in
         username = {
           show_always = true;
           format = "[$user]($style)";
-          style_user = "fg:magenta bg:base02";
+          style_user = "fg:purple bg:base02";
         };
         nix_shell = {
           format = "[( 󱄅 ($name))]($style) ";
@@ -97,7 +97,7 @@ in
           bisect = " ";
           am = "󰶉 ";
           am_or_rebase = " ";
-          style = "fg:italic magenta bg:base02";
+          style = "italic purple bg:base02";
         };
         git_status = {
           format = "([\\[$all_status$ahead_behind\\]]($style))";

@@ -1,4 +1,4 @@
-separator_color = "{{base16.base02.default.hex}}"
+separator_color = "{{colors.outline_variant.default.hex}}"
 
 [urgency_low]
 background = "{{colors.tertiary_container.default.hex}}"
