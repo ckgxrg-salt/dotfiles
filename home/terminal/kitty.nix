@@ -32,5 +32,15 @@ in
         include colors.conf
       '';
     };
+
+    # Open 3 windows in a row
+    xdg.configFile."kitty/project.conf".text = ''
+      os_window_class kitty-2/3
+      launch
+
+      new_os_window
+      os_window_class kitty-1/3
+      launch
+    '';
   };
 }

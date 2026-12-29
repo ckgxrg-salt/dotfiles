@@ -13,6 +13,15 @@ in
         mgr.show_symlink = true;
         preview.wrap = "yes";
       };
+      keymap = {
+        mgr.prepend_keymap = [
+          {
+            on = "<C-p>";
+            run = "shell 'kitty --detach --session project.conf --directory .'";
+            desc = "Open 3 terminals in a row";
+          }
+        ];
+      };
     };
   };
 }

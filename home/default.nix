@@ -30,6 +30,7 @@
     ./desktop/gtk.nix
     ./desktop/niri.nix
     ./desktop/qt.nix
+    ./desktop/scripts.nix
     ./desktop/xdg.nix
 
     ./terminal/accessories.nix
