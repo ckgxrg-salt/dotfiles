@@ -2,6 +2,7 @@
 vim.opt.breakindent = true
 vim.opt.clipboard = "unnamedplus"
 vim.opt.completeopt = { "menuone", "noselect", "noinsert" }
+vim.opt.cursorline = true
 vim.opt.laststatus = 3
 vim.opt.linebreak = true
 vim.opt.mouse = "a"

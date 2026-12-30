@@ -35,6 +35,8 @@ in
         steeringMode = "all";
         followUpMode = "all";
         terminal.showTerminalProgress = true;
+        # Use handoff manually
+        compaction.enabled = false;
         packages = [
           "npm:pi-web-access"
           "npm:pi-markdown-preview"
