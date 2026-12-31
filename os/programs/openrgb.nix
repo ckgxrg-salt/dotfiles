@@ -15,7 +15,7 @@ in
   config = lib.mkIf cfg.enable {
     theme.matugen.templates.openrgb = {
       input_path = "/dev/null";
-      post_hook = "openrgb --color {{ colors.primary.default.hex_stripped | saturate: 30, \"hsl\" }} &";
+      post_hook = "openrgb --mode Static --color {{ colors.primary.default.hex_stripped | saturate: 30, \"hsl\" }} &";
     };
 
     services.hardware.openrgb = {
