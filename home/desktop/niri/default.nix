@@ -30,7 +30,6 @@
 
     home.packages = with pkgs; [
       ckgs.oniri
-      ckgs.niri-scratchpad-rs
 
       xwayland-satellite
     ];

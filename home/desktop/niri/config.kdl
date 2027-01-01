@@ -1,4 +1,6 @@
 input {
+    workspace-auto-back-and-forth
+
     keyboard {
         xkb {
             layout "us"
@@ -115,8 +117,7 @@ recent-windows {
 // Maximize first window
 spawn-at-startup "oniri" "--first-only" "--tiling-layout"
 
-// Define stash workspace, switch to next workspace upon startup
-workspace "stash" { }
+workspace "browser" { }
 spawn-at-startup "niri" "msg" "action" "focus-workspace" "2"
 
 window-rule {
@@ -128,9 +129,10 @@ window-rule {
 }
 
 window-rule {
-    match app-id="firefox"
+    match app-id="^firefox$"
 
-    open-floating true
+    open-on-workspace "browser"
+    open-floating false
     open-maximized true
 }
 
@@ -219,7 +221,7 @@ binds {
     Mod+Shift+Minus { set-window-height "-10%"; }
     Mod+Shift+Equal { set-window-height "+10%"; }
     Mod+W { toggle-column-tabbed-display; }
-    Mod+S { spawn "niri-scratchpad" "target" "--spawn" "firefox" "appid" "firefox"; }
+    Mod+S { focus-workspace "browser" skip-animation=true; }
 
     // Media & Brightness Control
     XF86AudioMute allow-when-locked=true { spawn "volume-script" "--toggle"; }
